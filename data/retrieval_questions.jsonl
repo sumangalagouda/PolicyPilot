@@ -1,0 +1,30 @@
+{"question": "What is the maximum I can claim for a hotel night in Mumbai?", "expected_clauses": ["TRV-004"]}
+{"question": "Can I fly business class on a domestic trip?", "expected_clauses": ["TRV-001"]}
+{"question": "How far in advance do I need to book a flight?", "expected_clauses": ["TRV-003"]}
+{"question": "My hotel cost 20% more than the allowed rate, who has to sign off?", "expected_clauses": ["TRV-005"]}
+{"question": "How much am I paid per kilometre if I use my own car for work?", "expected_clauses": ["TRV-007"]}
+{"question": "What happens if I submit the same bill twice?", "expected_clauses": ["GEN-004"]}
+{"question": "How long after a trip do I have to submit my expense claim?", "expected_clauses": ["TRV-008"]}
+{"question": "What is the daily cab allowance on a business trip?", "expected_clauses": ["TRV-006"]}
+{"question": "What if a claim takes me over my monthly budget?", "expected_clauses": ["GEN-005"]}
+{"question": "What is the daily food allowance when travelling to Pune?", "expected_clauses": ["MEL-001"]}
+{"question": "Can I expense a beer with dinner?", "expected_clauses": ["MEL-002"]}
+{"question": "Will the company pay for my lunch in my home city?", "expected_clauses": ["MEL-003"]}
+{"question": "What is the per-person limit for team lunches?", "expected_clauses": ["MEL-004"]}
+{"question": "Can I approve my own expense claim?", "expected_clauses": ["GEN-003"]}
+{"question": "How much can I spend on a client dinner per person?", "expected_clauses": ["CLE-001"]}
+{"question": "Can I send cash as a gift to a client?", "expected_clauses": ["CLE-002"]}
+{"question": "Can I take a government officer out for lunch?", "expected_clauses": ["CLE-003"]}
+{"question": "What details must be listed on entertainment claims?", "expected_clauses": ["CLE-004"]}
+{"question": "Who approves a SaaS tool costing 3,000 rupees a month?", "expected_clauses": ["SFT-001"]}
+{"question": "What about a software subscription of 8,000 rupees monthly?", "expected_clauses": ["SFT-002"]}
+{"question": "Is my personal Spotify subscription reimbursable?", "expected_clauses": ["SFT-003"]}
+{"question": "How much training budget do I get each year?", "expected_clauses": ["TRN-001"]}
+{"question": "What happens if my course costs more than the annual training budget?", "expected_clauses": ["TRN-002"]}
+{"question": "Is the exam fee refunded if I fail the certification?", "expected_clauses": ["TRN-003"]}
+{"question": "Can I buy a monitor and claim it back?", "expected_clauses": ["EQP-001"]}
+{"question": "Can I purchase a new laptop myself and get reimbursed?", "expected_clauses": ["EQP-002"]}
+{"question": "Is there an allowance for setting up a desk at home?", "expected_clauses": ["EQP-003"]}
+{"question": "What must the invoice contain for equipment purchases?", "expected_clauses": ["EQP-004"]}
+{"question": "How much can a manager approve on their own?", "expected_clauses": ["GEN-001"]}
+{"question": "Do I need a receipt for a 700 rupee expense?", "expected_clauses": ["GEN-002"]}

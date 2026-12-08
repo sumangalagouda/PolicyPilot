@@ -1,0 +1,11 @@
+employee_id,name,role,department,manager_id,monthly_budget,spent_this_month
+E101,Asha Rao,Employee,Engineering,M201,40000,12000
+E102,Vikram Shetty,Employee,Engineering,M201,40000,31000
+E103,Neha Kulkarni,Employee,Sales,M202,60000,20000
+E104,Rohan Desai,Employee,Sales,M202,60000,52000
+E105,Meera Nair,Employee,Marketing,M202,30000,5000
+E106,Karthik Iyer,Employee,Engineering,M201,40000,0
+M201,Priya Menon,Manager,Engineering,D301,100000,18000
+M202,Arjun Patil,Manager,Sales,D301,120000,40000
+D301,Sunita Reddy,Director,Operations,F401,250000,60000
+F401,Rahul Bhat,Finance,Finance,,0,0

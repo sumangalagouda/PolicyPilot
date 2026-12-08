@@ -1,0 +1,170 @@
+@prefix pp:   <http://policypilot.example/onto#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# PolicyPilot expense-policy ontology (synthetic data).
+# Rule of thumb: structured, reusable, numeric facts live here. Long explanations and
+# exceptions live in the RAG index. Every fact points back to a policy clause ID.
+
+<http://policypilot.example/onto> a owl:Ontology ;
+    rdfs:label "PolicyPilot expense policy ontology" .
+
+##### Properties #####
+pp:limit                    a owl:DatatypeProperty .
+pp:limitUnit                a owl:DatatypeProperty .
+pp:limitTier1               a owl:DatatypeProperty .
+pp:limitOtherCities         a owl:DatatypeProperty .
+pp:overLimitTolerance       a owl:DatatypeProperty .
+pp:ratePerKm                a owl:DatatypeProperty .
+pp:minAdvanceDays           a owl:DatatypeProperty .
+pp:submissionDeadlineDays   a owl:DatatypeProperty .
+pp:receiptRequiredAbove     a owl:DatatypeProperty .
+pp:cabinClass               a owl:DatatypeProperty .
+pp:reimbursable             a owl:DatatypeProperty .
+pp:restricted               a owl:DatatypeProperty .
+pp:requiresAttendeeList     a owl:DatatypeProperty .
+pp:requiresInvoiceWithGSTIN a owl:DatatypeProperty .
+pp:cashAllowed              a owl:DatatypeProperty .
+pp:reimbursedAfterPass      a owl:DatatypeProperty .
+pp:retakesCovered           a owl:DatatypeProperty .
+pp:sourceClause             a owl:DatatypeProperty .
+pp:approvalLimit            a owl:DatatypeProperty .
+pp:approvalRank             a owl:DatatypeProperty .
+pp:cityName                 a owl:DatatypeProperty .
+
+pp:requiresApprovalFrom     a owl:ObjectProperty .
+pp:approverAboveLimit       a owl:ObjectProperty .
+pp:approverAboveTolerance   a owl:ObjectProperty .
+pp:premiumCabinApprover     a owl:ObjectProperty .
+
+##### Roles (individuals) - GEN-001, GEN-003 #####
+pp:Role a owl:Class .
+
+pp:Employee a pp:Role ; pp:approvalRank 0 .
+pp:Manager  a pp:Role ; pp:approvalRank 1 ; pp:approvalLimit 25000  ; pp:sourceClause "GEN-001" .
+pp:Director a pp:Role ; pp:approvalRank 2 ; pp:approvalLimit 100000 ; pp:sourceClause "GEN-001" .
+pp:Finance  a pp:Role ; pp:approvalRank 3 ; pp:sourceClause "GEN-001" .
+
+##### Cities #####
+pp:Tier1City a owl:Class .
+pp:Bengaluru a pp:Tier1City ; pp:cityName "Bengaluru" .
+pp:Mumbai    a pp:Tier1City ; pp:cityName "Mumbai" .
+pp:Delhi     a pp:Tier1City ; pp:cityName "Delhi" .
+pp:Chennai   a pp:Tier1City ; pp:cityName "Chennai" .
+pp:Hyderabad a pp:Tier1City ; pp:cityName "Hyderabad" .
+
+##### Expense categories (classes; children inherit parent facts) #####
+pp:ExpenseCategory a owl:Class ;
+    pp:receiptRequiredAbove 500 ;
+    pp:sourceClause "GEN-002" .
+
+# --- Travel ---
+pp:Travel a owl:Class ; rdfs:subClassOf pp:ExpenseCategory ;
+    pp:submissionDeadlineDays 30 ;
+    pp:sourceClause "TRV-008" .
+
+pp:DomesticFlight a owl:Class ; rdfs:subClassOf pp:Travel ;
+    pp:limit 10000 ; pp:limitUnit "per_ticket" ;
+    pp:cabinClass "economy" ; pp:minAdvanceDays 7 ;
+    pp:sourceClause "TRV-001", "TRV-003" .
+
+pp:InternationalFlight a owl:Class ; rdfs:subClassOf pp:Travel ;
+    pp:cabinClass "economy" ; pp:premiumCabinApprover pp:Director ;
+    pp:sourceClause "TRV-002" .
+
+pp:Hotel a owl:Class ; rdfs:subClassOf pp:Travel ;
+    pp:limitTier1 6000 ; pp:limitOtherCities 4000 ; pp:limitUnit "per_night" ;
+    pp:overLimitTolerance 0.25 ;
+    pp:approverAboveLimit pp:Manager ; pp:approverAboveTolerance pp:Director ;
+    pp:sourceClause "TRV-004", "TRV-005" .
+
+pp:LocalTransport a owl:Class ; rdfs:subClassOf pp:Travel ;
+    pp:limit 1500 ; pp:limitUnit "per_day" ;
+    pp:sourceClause "TRV-006" .
+
+pp:PersonalVehicle a owl:Class ; rdfs:subClassOf pp:Travel ;
+    pp:ratePerKm 10 ;
+    pp:sourceClause "TRV-007" .
+
+# --- Meals ---
+pp:Meals a owl:Class ; rdfs:subClassOf pp:ExpenseCategory .
+
+pp:TravelMeal a owl:Class ; rdfs:subClassOf pp:Meals ;
+    pp:limitTier1 1500 ; pp:limitOtherCities 1000 ; pp:limitUnit "per_day" ;
+    pp:sourceClause "MEL-001" .
+
+pp:LocalMeal a owl:Class ; rdfs:subClassOf pp:Meals ;
+    pp:reimbursable false ;
+    pp:sourceClause "MEL-003" .
+
+pp:TeamMeal a owl:Class ; rdfs:subClassOf pp:Meals ;
+    pp:limit 800 ; pp:limitUnit "per_person" ;
+    pp:requiresApprovalFrom pp:Manager ; pp:requiresAttendeeList true ;
+    pp:sourceClause "MEL-004" .
+
+pp:Alcohol a owl:Class ; rdfs:subClassOf pp:Meals ;
+    pp:reimbursable false ;
+    pp:sourceClause "MEL-002" .
+
+# --- Client entertainment ---
+pp:ClientEntertainment a owl:Class ; rdfs:subClassOf pp:ExpenseCategory ;
+    pp:requiresAttendeeList true ;
+    pp:sourceClause "CLE-004" .
+
+pp:ClientDinner a owl:Class ; rdfs:subClassOf pp:ClientEntertainment ;
+    pp:limit 2500 ; pp:limitUnit "per_person" ;
+    pp:requiresApprovalFrom pp:Manager ;
+    pp:sourceClause "CLE-001" .
+
+pp:ClientGift a owl:Class ; rdfs:subClassOf pp:ClientEntertainment ;
+    pp:limit 3000 ; pp:limitUnit "per_gift" ;
+    pp:approverAboveLimit pp:Director ; pp:cashAllowed false ;
+    pp:sourceClause "CLE-002" .
+
+pp:GovernmentOfficialEntertainment a owl:Class ; rdfs:subClassOf pp:ClientEntertainment ;
+    pp:restricted true ; pp:requiresApprovalFrom pp:Finance ;
+    pp:sourceClause "CLE-003" .
+
+# --- Software ---
+pp:Software a owl:Class ; rdfs:subClassOf pp:ExpenseCategory .
+
+pp:SoftwareSubscription a owl:Class ; rdfs:subClassOf pp:Software ;
+    pp:limit 5000 ; pp:limitUnit "per_month" ;
+    pp:requiresApprovalFrom pp:Manager ; pp:approverAboveLimit pp:Director ;
+    pp:sourceClause "SFT-001", "SFT-002" .
+
+pp:PersonalSoftware a owl:Class ; rdfs:subClassOf pp:Software ;
+    pp:reimbursable false ;
+    pp:sourceClause "SFT-003" .
+
+# --- Training ---
+pp:Training a owl:Class ; rdfs:subClassOf pp:ExpenseCategory .
+
+pp:Course a owl:Class ; rdfs:subClassOf pp:Training ;
+    pp:limit 30000 ; pp:limitUnit "per_year" ;
+    pp:requiresApprovalFrom pp:Manager ; pp:approverAboveLimit pp:Director ;
+    pp:sourceClause "TRN-001", "TRN-002" .
+
+pp:CertificationExam a owl:Class ; rdfs:subClassOf pp:Training ;
+    pp:reimbursedAfterPass true ; pp:retakesCovered 1 ;
+    pp:sourceClause "TRN-003" .
+
+# --- Equipment ---
+pp:Equipment a owl:Class ; rdfs:subClassOf pp:ExpenseCategory ;
+    pp:requiresInvoiceWithGSTIN true ;
+    pp:sourceClause "EQP-004" .
+
+pp:Peripheral a owl:Class ; rdfs:subClassOf pp:Equipment ;
+    pp:limit 5000 ; pp:limitUnit "per_item" ;
+    pp:requiresApprovalFrom pp:Manager ; pp:approverAboveLimit pp:Director ;
+    pp:sourceClause "EQP-001" .
+
+pp:ITProcuredEquipment a owl:Class ; rdfs:subClassOf pp:Equipment ;
+    pp:reimbursable false ;
+    pp:sourceClause "EQP-002" .
+
+pp:HomeOfficeEquipment a owl:Class ; rdfs:subClassOf pp:Equipment ;
+    pp:limit 15000 ; pp:limitUnit "one_time_per_employee" ;
+    pp:sourceClause "EQP-003" .
