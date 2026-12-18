@@ -168,3 +168,24 @@ pp:ITProcuredEquipment a owl:Class ; rdfs:subClassOf pp:Equipment ;
 pp:HomeOfficeEquipment a owl:Class ; rdfs:subClassOf pp:Equipment ;
     pp:limit 15000 ; pp:limitUnit "one_time_per_employee" ;
     pp:sourceClause "EQP-003" .
+
+##### Descriptions (shown to the LLM when it picks a category for a claim) #####
+pp:DomesticFlight   rdfs:comment "Air tickets for travel within India." .
+pp:InternationalFlight rdfs:comment "Air tickets for travel outside India." .
+pp:Hotel            rdfs:comment "Hotel or lodging stays during business travel." .
+pp:LocalTransport   rdfs:comment "Cabs, autos and other local transport used while on business travel." .
+pp:PersonalVehicle  rdfs:comment "Use of the employee's own car or bike for business travel, claimed per kilometre." .
+pp:TravelMeal       rdfs:comment "Food and drink while travelling on business, away from the employee's home city." .
+pp:LocalMeal        rdfs:comment "Meals in the employee's home city or regular office location, when not travelling." .
+pp:TeamMeal         rdfs:comment "A meal for the employee's own team or colleagues, paid for by the employee." .
+pp:Alcohol          rdfs:comment "Alcoholic drinks, whether on their own or as part of a larger bill." .
+pp:ClientDinner     rdfs:comment "A meal hosting external clients or customers." .
+pp:ClientGift       rdfs:comment "A gift given to a client or customer." .
+pp:GovernmentOfficialEntertainment rdfs:comment "Meals, hospitality or gifts for government officials." .
+pp:SoftwareSubscription rdfs:comment "Subscriptions to work-related software or online tools." .
+pp:PersonalSoftware rdfs:comment "Software or subscriptions for personal, non-work use." .
+pp:Course           rdfs:comment "Training courses and learning programs." .
+pp:CertificationExam rdfs:comment "Exam fees for professional certifications." .
+pp:Peripheral       rdfs:comment "Computer accessories used with a laptop or desktop, bought separately from it." .
+pp:ITProcuredEquipment rdfs:comment "Laptops and mobile phones themselves, which must be bought through IT procurement." .
+pp:HomeOfficeEquipment rdfs:comment "Furniture and fittings for a home workspace." .

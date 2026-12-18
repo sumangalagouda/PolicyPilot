@@ -58,6 +58,14 @@ class PolicyOntology:
         """Match 'Hotel', 'hotel', 'client dinner', 'ClientDinner' to a category."""
         return self._by_name.get(_norm(name))
 
+    def category_descriptions(self) -> dict[str, str]:
+        """One-line description per leaf category (rdfs:comment), used to guide claim extraction."""
+        rows = self._select(
+            "SELECT ?c ?d WHERE { ?c rdfs:subClassOf+ pp:ExpenseCategory . ?c rdfs:comment ?d ."
+            " FILTER NOT EXISTS { ?x rdfs:subClassOf ?c } }"
+        )
+        return {_local(r.c): str(r.d) for r in rows}
+
     def all_clause_ids(self) -> set[str]:
         rows = self._select("SELECT DISTINCT ?id WHERE { ?s pp:sourceClause ?id }")
         return {str(r.id) for r in rows}

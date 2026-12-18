@@ -48,8 +48,10 @@ class FakeTools:
 class FakeLLM:
     def __init__(self, parsed, draft="", parse_raises=False):
         self.parsed, self.draft, self.parse_raises = parsed, draft, parse_raises
+        self.prompts = []
 
     def __call__(self, prompt):
+        self.prompts.append(prompt)
         if "extract structured data" in prompt:
             if self.parse_raises:
                 raise RuntimeError("llm down")
@@ -188,3 +190,23 @@ def test_approved_claim_is_recorded_only_when_enabled():
     s = run(hotel(11000), tools=tools, submit=True)
     assert s["claim_id"] == 7 and len(tools.submitted) == 1
     assert tools.submitted[0]["category"] == "Hotel"
+
+
+def test_duplicate_detection_tolerates_vendor_wording():
+    past = [{"claim_id": 3, "amount": 11000, "vendor": "Taj", "claim_date": "2026-11-20"}]
+    s = run(hotel(11000, vendor="The Taj Hotel Bengaluru"), tools=FakeTools(past_claims=past))
+    assert s["decision"] == "reject" and s["citations"] == ["GEN-004"]
+
+
+def test_different_vendor_is_not_a_duplicate():
+    past = [{"claim_id": 3, "amount": 11000, "vendor": "Taj", "claim_date": "2026-11-20"}]
+    s = run(hotel(11000, vendor="ITC Gardenia"), tools=FakeTools(past_claims=past))
+    assert s["decision"] == "approve"
+
+
+def test_parse_prompt_lists_category_descriptions():
+    llm = FakeLLM(hotel(11000))
+    deps = AgentDeps(llm, FakeTools(), ONTO, fake_search, False)
+    run_claim(build_graph(deps), "claim text", "E101")
+    prompt = llm.prompts[0]
+    assert "- Peripheral:" in prompt and "- ITProcuredEquipment:" in prompt

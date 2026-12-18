@@ -1,0 +1,1167 @@
+{
+  "summary": {
+    "total": 42,
+    "passed": 39,
+    "accuracy": 0.9285714285714286,
+    "decision_accuracy": 0.9285714285714286,
+    "escalation_target_accuracy": 0.9473684210526315,
+    "citation_accuracy": 0.9230769230769231,
+    "by_decision": {
+      "approve": {
+        "total": 10,
+        "correct": 9
+      },
+      "reject": {
+        "total": 9,
+        "correct": 8
+      },
+      "escalate": {
+        "total": 19,
+        "correct": 18
+      },
+      "needs_info": {
+        "total": 4,
+        "correct": 4
+      }
+    },
+    "failures_by_cause": {
+      "agent": 3
+    }
+  },
+  "results": [
+    {
+      "id": "c01",
+      "passed": true,
+      "tags": [
+        "hotel",
+        "approve"
+      ],
+      "text": "I stayed 2 nights at the Taj in Bengaluru for a client visit. Total Rs 11,000, receipt attached. The stay ended on 2026-11-20.",
+      "expected_decision": "approve",
+      "expected_escalate_to": null,
+      "expected_clauses": [
+        "TRV-004"
+      ],
+      "decision": "approve",
+      "escalate_to": null,
+      "citations": [
+        "GEN-002",
+        "TRV-004",
+        "TRV-005",
+        "TRV-008"
+      ],
+      "errors": [],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c02",
+      "passed": true,
+      "tags": [
+        "hotel",
+        "approve",
+        "non-tier1"
+      ],
+      "text": "Hotel in Pune for 3 nights during a sales trip, Rs 9,000 in total, bill attached.",
+      "expected_decision": "approve",
+      "expected_escalate_to": null,
+      "expected_clauses": [
+        "TRV-004"
+      ],
+      "decision": "approve",
+      "escalate_to": null,
+      "citations": [
+        "GEN-002",
+        "TRV-004",
+        "TRV-005",
+        "TRV-008"
+      ],
+      "errors": [],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c03",
+      "passed": true,
+      "tags": [
+        "hotel",
+        "tolerance",
+        "boundary"
+      ],
+      "text": "2 nights at Taj Mumbai, Rs 15,000 total, receipt attached.",
+      "expected_decision": "escalate",
+      "expected_escalate_to": "Manager",
+      "expected_clauses": [
+        "TRV-005"
+      ],
+      "decision": "escalate",
+      "escalate_to": "Manager",
+      "citations": [
+        "GEN-002",
+        "TRV-004",
+        "TRV-005",
+        "TRV-008"
+      ],
+      "errors": [],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c04",
+      "passed": true,
+      "tags": [
+        "hotel",
+        "over-limit"
+      ],
+      "text": "2 nights at ITC in Delhi, Rs 16,000 total, receipt attached.",
+      "expected_decision": "escalate",
+      "expected_escalate_to": "Director",
+      "expected_clauses": [
+        "TRV-005"
+      ],
+      "decision": "escalate",
+      "escalate_to": "Director",
+      "citations": [
+        "GEN-002",
+        "TRV-004",
+        "TRV-005",
+        "TRV-008"
+      ],
+      "errors": [],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c05",
+      "passed": true,
+      "tags": [
+        "hotel",
+        "non-tier1",
+        "over-limit"
+      ],
+      "text": "One night at a hotel in Mysuru, Rs 5,200, receipt attached.",
+      "expected_decision": "escalate",
+      "expected_escalate_to": "Director",
+      "expected_clauses": [
+        "TRV-005"
+      ],
+      "decision": "escalate",
+      "escalate_to": "Director",
+      "citations": [
+        "GEN-002",
+        "TRV-004",
+        "TRV-005",
+        "TRV-008"
+      ],
+      "errors": [],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c06",
+      "passed": true,
+      "tags": [
+        "hotel",
+        "non-tier1",
+        "tolerance"
+      ],
+      "text": "One night at a hotel in Mysuru, Rs 4,800, bill attached.",
+      "expected_decision": "escalate",
+      "expected_escalate_to": "Manager",
+      "expected_clauses": [
+        "TRV-005"
+      ],
+      "decision": "escalate",
+      "escalate_to": "Manager",
+      "citations": [
+        "GEN-002",
+        "TRV-004",
+        "TRV-005",
+        "TRV-008"
+      ],
+      "errors": [],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c07",
+      "passed": true,
+      "tags": [
+        "hotel",
+        "missing-info"
+      ],
+      "text": "2 nights at a hotel for Rs 10,000, receipt attached.",
+      "expected_decision": "needs_info",
+      "expected_escalate_to": null,
+      "expected_clauses": [
+        "TRV-004"
+      ],
+      "decision": "needs_info",
+      "escalate_to": null,
+      "citations": [
+        "GEN-002",
+        "TRV-004",
+        "TRV-005",
+        "TRV-008"
+      ],
+      "errors": [],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c08",
+      "passed": true,
+      "tags": [
+        "hotel",
+        "missing-info",
+        "receipt"
+      ],
+      "text": "2 nights at Taj Bengaluru, Rs 11,000. I lost the receipt.",
+      "expected_decision": "needs_info",
+      "expected_escalate_to": null,
+      "expected_clauses": [
+        "GEN-002"
+      ],
+      "decision": "needs_info",
+      "escalate_to": null,
+      "citations": [
+        "GEN-002"
+      ],
+      "errors": [],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c09",
+      "passed": true,
+      "tags": [
+        "hotel",
+        "budget"
+      ],
+      "text": "2 nights at the Taj in Bengaluru, Rs 11,000, receipt attached.",
+      "expected_decision": "escalate",
+      "expected_escalate_to": "Finance",
+      "expected_clauses": [
+        "GEN-005"
+      ],
+      "decision": "escalate",
+      "escalate_to": "Finance",
+      "citations": [
+        "GEN-002",
+        "GEN-005",
+        "TRV-004",
+        "TRV-005",
+        "TRV-008"
+      ],
+      "errors": [],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c10",
+      "passed": true,
+      "tags": [
+        "hotel",
+        "self-approval"
+      ],
+      "text": "2 nights at the Taj in Bengaluru, Rs 11,000, receipt attached.",
+      "expected_decision": "escalate",
+      "expected_escalate_to": "Director",
+      "expected_clauses": [
+        "GEN-003"
+      ],
+      "decision": "escalate",
+      "escalate_to": "Director",
+      "citations": [
+        "GEN-001",
+        "GEN-002",
+        "GEN-003",
+        "TRV-004",
+        "TRV-005",
+        "TRV-008"
+      ],
+      "errors": [],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c11",
+      "passed": true,
+      "tags": [
+        "hotel",
+        "self-approval"
+      ],
+      "text": "2 nights at the Taj in Mumbai, Rs 10,000, receipt attached.",
+      "expected_decision": "escalate",
+      "expected_escalate_to": "Finance",
+      "expected_clauses": [
+        "GEN-003"
+      ],
+      "decision": "escalate",
+      "escalate_to": "Finance",
+      "citations": [
+        "GEN-001",
+        "GEN-002",
+        "GEN-003",
+        "TRV-004",
+        "TRV-005",
+        "TRV-008"
+      ],
+      "errors": [],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c12",
+      "passed": true,
+      "tags": [
+        "flight",
+        "approve"
+      ],
+      "text": "Flight from Bengaluru to Delhi, Rs 8,500, ticket attached.",
+      "expected_decision": "approve",
+      "expected_escalate_to": null,
+      "expected_clauses": [
+        "TRV-001"
+      ],
+      "decision": "approve",
+      "escalate_to": null,
+      "citations": [
+        "GEN-002",
+        "TRV-001",
+        "TRV-003",
+        "TRV-008"
+      ],
+      "errors": [],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c13",
+      "passed": true,
+      "tags": [
+        "flight",
+        "over-limit"
+      ],
+      "text": "Domestic flight Mumbai to Chennai, Rs 12,000, ticket attached.",
+      "expected_decision": "reject",
+      "expected_escalate_to": null,
+      "expected_clauses": [
+        "TRV-001"
+      ],
+      "decision": "reject",
+      "escalate_to": null,
+      "citations": [
+        "GEN-002",
+        "TRV-001",
+        "TRV-003",
+        "TRV-008"
+      ],
+      "errors": [],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c14",
+      "passed": true,
+      "tags": [
+        "flight",
+        "authority"
+      ],
+      "text": "Flight to Singapore for a conference, Rs 30,000, ticket attached.",
+      "expected_decision": "escalate",
+      "expected_escalate_to": "Director",
+      "expected_clauses": [
+        "GEN-001"
+      ],
+      "decision": "escalate",
+      "escalate_to": "Director",
+      "citations": [
+        "GEN-001",
+        "GEN-002",
+        "TRV-002",
+        "TRV-008"
+      ],
+      "errors": [],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c15",
+      "passed": true,
+      "tags": [
+        "flight",
+        "approve"
+      ],
+      "text": "Economy flight to Dubai, Rs 20,000, ticket attached.",
+      "expected_decision": "approve",
+      "expected_escalate_to": null,
+      "expected_clauses": [
+        "TRV-002"
+      ],
+      "decision": "approve",
+      "escalate_to": null,
+      "citations": [
+        "GEN-002",
+        "TRV-002",
+        "TRV-008"
+      ],
+      "errors": [],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c16",
+      "passed": true,
+      "tags": [
+        "transport",
+        "approve"
+      ],
+      "text": "Cabs for 2 days of client meetings, Rs 2,800 total, receipts attached.",
+      "expected_decision": "approve",
+      "expected_escalate_to": null,
+      "expected_clauses": [
+        "TRV-006"
+      ],
+      "decision": "approve",
+      "escalate_to": null,
+      "citations": [
+        "GEN-002",
+        "TRV-006",
+        "TRV-008"
+      ],
+      "errors": [],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c17",
+      "passed": true,
+      "tags": [
+        "transport",
+        "over-limit"
+      ],
+      "text": "One day of cabs for meetings, Rs 2,000, receipts attached.",
+      "expected_decision": "reject",
+      "expected_escalate_to": null,
+      "expected_clauses": [
+        "TRV-006"
+      ],
+      "decision": "reject",
+      "escalate_to": null,
+      "citations": [
+        "GEN-002",
+        "TRV-006",
+        "TRV-008"
+      ],
+      "errors": [],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c18",
+      "passed": true,
+      "tags": [
+        "vehicle",
+        "approve"
+      ],
+      "text": "Claiming Rs 1,200 for 120 km in my own car at Rs 10 per km, odometer log attached.",
+      "expected_decision": "approve",
+      "expected_escalate_to": null,
+      "expected_clauses": [
+        "TRV-007"
+      ],
+      "decision": "approve",
+      "escalate_to": null,
+      "citations": [
+        "GEN-002",
+        "TRV-007",
+        "TRV-008"
+      ],
+      "errors": [],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c19",
+      "passed": false,
+      "tags": [
+        "meals",
+        "approve"
+      ],
+      "text": "Food for 2 days in Pune, Rs 1,800 total, bills attached.",
+      "expected_decision": "approve",
+      "expected_escalate_to": null,
+      "expected_clauses": [
+        "MEL-001"
+      ],
+      "decision": "reject",
+      "escalate_to": null,
+      "citations": [
+        "GEN-002",
+        "MEL-003"
+      ],
+      "errors": [],
+      "decision_ok": false,
+      "target_ok": true,
+      "clauses_ok": false,
+      "cause": "agent",
+      "detail": "extraction:category"
+    },
+    {
+      "id": "c20",
+      "passed": true,
+      "tags": [
+        "meals",
+        "over-limit"
+      ],
+      "text": "One day of meals during a trip to Mumbai, Rs 1,800, bill attached.",
+      "expected_decision": "reject",
+      "expected_escalate_to": null,
+      "expected_clauses": [
+        "MEL-001"
+      ],
+      "decision": "reject",
+      "escalate_to": null,
+      "citations": [
+        "GEN-002",
+        "MEL-001"
+      ],
+      "errors": [],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c21",
+      "passed": true,
+      "tags": [
+        "meals",
+        "not-reimbursable"
+      ],
+      "text": "Lunch near my office in Bengaluru, Rs 400.",
+      "expected_decision": "reject",
+      "expected_escalate_to": null,
+      "expected_clauses": [
+        "MEL-003"
+      ],
+      "decision": "reject",
+      "escalate_to": null,
+      "citations": [
+        "GEN-002",
+        "MEL-003"
+      ],
+      "errors": [],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c22",
+      "passed": true,
+      "tags": [
+        "meals",
+        "not-reimbursable"
+      ],
+      "text": "Beers at the bar after work, Rs 900.",
+      "expected_decision": "reject",
+      "expected_escalate_to": null,
+      "expected_clauses": [
+        "MEL-002"
+      ],
+      "decision": "reject",
+      "escalate_to": null,
+      "citations": [
+        "GEN-002",
+        "MEL-002"
+      ],
+      "errors": [],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c23",
+      "passed": true,
+      "tags": [
+        "meals",
+        "preapproval"
+      ],
+      "text": "Team lunch for 6 people, Rs 4,200 total, bill and attendee list attached.",
+      "expected_decision": "escalate",
+      "expected_escalate_to": "Manager",
+      "expected_clauses": [
+        "MEL-004"
+      ],
+      "decision": "escalate",
+      "escalate_to": "Manager",
+      "citations": [
+        "GEN-002",
+        "MEL-004"
+      ],
+      "errors": [],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c24",
+      "passed": true,
+      "tags": [
+        "client",
+        "preapproval"
+      ],
+      "text": "Client dinner for 3 people, Rs 6,000 total, bill attached.",
+      "expected_decision": "escalate",
+      "expected_escalate_to": "Manager",
+      "expected_clauses": [
+        "CLE-001"
+      ],
+      "decision": "escalate",
+      "escalate_to": "Manager",
+      "citations": [
+        "CLE-001",
+        "CLE-004",
+        "GEN-002"
+      ],
+      "errors": [],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c25",
+      "passed": true,
+      "tags": [
+        "client",
+        "over-limit"
+      ],
+      "text": "Client dinner for 2 people, Rs 6,000 total, bill attached.",
+      "expected_decision": "reject",
+      "expected_escalate_to": null,
+      "expected_clauses": [
+        "CLE-001"
+      ],
+      "decision": "reject",
+      "escalate_to": null,
+      "citations": [
+        "CLE-001",
+        "CLE-004",
+        "GEN-002"
+      ],
+      "errors": [],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c26",
+      "passed": true,
+      "tags": [
+        "client",
+        "approve"
+      ],
+      "text": "Gift hamper for a client, Rs 2,500, receipt attached.",
+      "expected_decision": "approve",
+      "expected_escalate_to": null,
+      "expected_clauses": [
+        "CLE-002"
+      ],
+      "decision": "approve",
+      "escalate_to": null,
+      "citations": [
+        "CLE-002",
+        "CLE-004",
+        "GEN-002"
+      ],
+      "errors": [],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c27",
+      "passed": true,
+      "tags": [
+        "client",
+        "over-limit"
+      ],
+      "text": "Gift for a client, Rs 4,000, receipt attached.",
+      "expected_decision": "escalate",
+      "expected_escalate_to": "Director",
+      "expected_clauses": [
+        "CLE-002"
+      ],
+      "decision": "escalate",
+      "escalate_to": "Director",
+      "citations": [
+        "CLE-002",
+        "CLE-004",
+        "GEN-002"
+      ],
+      "errors": [],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c28",
+      "passed": true,
+      "tags": [
+        "client",
+        "restricted"
+      ],
+      "text": "Lunch with a government official from the transport department, Rs 1,500, bill attached.",
+      "expected_decision": "escalate",
+      "expected_escalate_to": "Finance",
+      "expected_clauses": [
+        "CLE-003"
+      ],
+      "decision": "escalate",
+      "escalate_to": "Finance",
+      "citations": [
+        "CLE-003",
+        "CLE-004",
+        "GEN-002"
+      ],
+      "errors": [],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c29",
+      "passed": true,
+      "tags": [
+        "software",
+        "preapproval"
+      ],
+      "text": "Monthly subscription for a design tool, Rs 3,000.",
+      "expected_decision": "escalate",
+      "expected_escalate_to": "Manager",
+      "expected_clauses": [
+        "SFT-001"
+      ],
+      "decision": "escalate",
+      "escalate_to": "Manager",
+      "citations": [
+        "GEN-002",
+        "SFT-001",
+        "SFT-002"
+      ],
+      "errors": [],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c30",
+      "passed": true,
+      "tags": [
+        "software",
+        "over-limit"
+      ],
+      "text": "Monthly cloud analytics subscription, Rs 8,000.",
+      "expected_decision": "escalate",
+      "expected_escalate_to": "Director",
+      "expected_clauses": [
+        "SFT-002"
+      ],
+      "decision": "escalate",
+      "escalate_to": "Director",
+      "citations": [
+        "GEN-002",
+        "SFT-001",
+        "SFT-002"
+      ],
+      "errors": [],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c31",
+      "passed": true,
+      "tags": [
+        "software",
+        "not-reimbursable"
+      ],
+      "text": "My personal music streaming subscription, Rs 600.",
+      "expected_decision": "reject",
+      "expected_escalate_to": null,
+      "expected_clauses": [
+        "SFT-003"
+      ],
+      "decision": "reject",
+      "escalate_to": null,
+      "citations": [
+        "GEN-002",
+        "SFT-003"
+      ],
+      "errors": [],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c32",
+      "passed": true,
+      "tags": [
+        "training",
+        "preapproval"
+      ],
+      "text": "Online data engineering course, Rs 20,000, invoice attached.",
+      "expected_decision": "escalate",
+      "expected_escalate_to": "Manager",
+      "expected_clauses": [
+        "TRN-001"
+      ],
+      "decision": "escalate",
+      "escalate_to": "Manager",
+      "citations": [
+        "GEN-002",
+        "TRN-001",
+        "TRN-002"
+      ],
+      "errors": [],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c33",
+      "passed": true,
+      "tags": [
+        "training",
+        "over-limit"
+      ],
+      "text": "Advanced cloud certification course, Rs 35,000, invoice attached.",
+      "expected_decision": "escalate",
+      "expected_escalate_to": "Director",
+      "expected_clauses": [
+        "TRN-002"
+      ],
+      "decision": "escalate",
+      "escalate_to": "Director",
+      "citations": [
+        "GEN-001",
+        "GEN-002",
+        "TRN-001",
+        "TRN-002"
+      ],
+      "errors": [],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c34",
+      "passed": false,
+      "tags": [
+        "equipment",
+        "preapproval"
+      ],
+      "text": "Wireless keyboard and mouse set, Rs 3,500, invoice attached.",
+      "expected_decision": "escalate",
+      "expected_escalate_to": "Manager",
+      "expected_clauses": [
+        "EQP-001"
+      ],
+      "decision": "reject",
+      "escalate_to": null,
+      "citations": [
+        "EQP-002",
+        "EQP-004",
+        "GEN-002"
+      ],
+      "errors": [],
+      "decision_ok": false,
+      "target_ok": false,
+      "clauses_ok": false,
+      "cause": "agent",
+      "detail": "extraction:category"
+    },
+    {
+      "id": "c35",
+      "passed": true,
+      "tags": [
+        "equipment",
+        "over-limit"
+      ],
+      "text": "External monitor, Rs 9,000, invoice attached.",
+      "expected_decision": "escalate",
+      "expected_escalate_to": "Director",
+      "expected_clauses": [
+        "EQP-001"
+      ],
+      "decision": "escalate",
+      "escalate_to": "Director",
+      "citations": [
+        "EQP-001",
+        "EQP-004",
+        "GEN-002"
+      ],
+      "errors": [],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c36",
+      "passed": true,
+      "tags": [
+        "equipment",
+        "not-reimbursable"
+      ],
+      "text": "I bought a new laptop myself for Rs 85,000, invoice attached.",
+      "expected_decision": "reject",
+      "expected_escalate_to": null,
+      "expected_clauses": [
+        "EQP-002"
+      ],
+      "decision": "reject",
+      "escalate_to": null,
+      "citations": [
+        "EQP-002",
+        "EQP-004",
+        "GEN-002"
+      ],
+      "errors": [],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c37",
+      "passed": true,
+      "tags": [
+        "equipment",
+        "approve"
+      ],
+      "text": "Desk and chair for my home office, Rs 12,000, invoice attached.",
+      "expected_decision": "approve",
+      "expected_escalate_to": null,
+      "expected_clauses": [
+        "EQP-003"
+      ],
+      "decision": "approve",
+      "escalate_to": null,
+      "citations": [
+        "EQP-003",
+        "EQP-004",
+        "GEN-002"
+      ],
+      "errors": [],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c38",
+      "passed": false,
+      "tags": [
+        "duplicate"
+      ],
+      "text": "I stayed 2 nights at the Taj in Bengaluru for a client visit. Total Rs 11,000, receipt attached. The stay ended on 2026-11-20.",
+      "expected_decision": "reject",
+      "expected_escalate_to": null,
+      "expected_clauses": [
+        "GEN-004"
+      ],
+      "decision": "approve",
+      "escalate_to": null,
+      "citations": [
+        "GEN-002",
+        "TRV-004",
+        "TRV-005",
+        "TRV-008"
+      ],
+      "errors": [],
+      "decision_ok": false,
+      "target_ok": true,
+      "clauses_ok": false,
+      "cause": "agent",
+      "detail": "logic"
+    },
+    {
+      "id": "c39",
+      "passed": true,
+      "tags": [
+        "duplicate",
+        "near-duplicate"
+      ],
+      "text": "I stayed 2 nights at the Taj in Bengaluru for a client visit. Total Rs 11,000, receipt attached. The stay ended on 2026-11-21.",
+      "expected_decision": "approve",
+      "expected_escalate_to": null,
+      "expected_clauses": [
+        "TRV-004"
+      ],
+      "decision": "approve",
+      "escalate_to": null,
+      "citations": [
+        "GEN-002",
+        "TRV-004",
+        "TRV-005",
+        "TRV-008"
+      ],
+      "errors": [],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c40",
+      "passed": true,
+      "tags": [
+        "missing-info"
+      ],
+      "text": "I spent some money on something yesterday.",
+      "expected_decision": "needs_info",
+      "expected_escalate_to": null,
+      "expected_clauses": [],
+      "decision": "needs_info",
+      "escalate_to": null,
+      "citations": [],
+      "errors": [],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c41",
+      "passed": true,
+      "tags": [
+        "unknown-employee"
+      ],
+      "text": "I stayed 2 nights at the Taj in Bengaluru for a client visit. Total Rs 11,000, receipt attached. The stay ended on 2026-11-20.",
+      "expected_decision": "needs_info",
+      "expected_escalate_to": null,
+      "expected_clauses": [],
+      "decision": "needs_info",
+      "escalate_to": null,
+      "citations": [],
+      "errors": [
+        "tool_error:get_employee:not_found"
+      ],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    },
+    {
+      "id": "c42",
+      "passed": true,
+      "tags": [
+        "tool-outage"
+      ],
+      "text": "I stayed 2 nights at the Taj in Bengaluru for a client visit. Total Rs 11,000, receipt attached. The stay ended on 2026-11-20.",
+      "expected_decision": "escalate",
+      "expected_escalate_to": "Human reviewer",
+      "expected_clauses": [],
+      "decision": "escalate",
+      "escalate_to": "Human reviewer",
+      "citations": [],
+      "errors": [
+        "tool_error:get_employee:service_unavailable"
+      ],
+      "decision_ok": true,
+      "target_ok": true,
+      "clauses_ok": true,
+      "cause": null,
+      "detail": null
+    }
+  ]
+}

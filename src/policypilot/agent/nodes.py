@@ -30,8 +30,8 @@ class AgentDeps:
 
 
 PARSE_PROMPT = """You extract structured data from an employee's expense claim message.
-Valid expense categories: {categories}
-Map everyday wording to the closest category (a hotel stay is Hotel, a team lunch is TeamMeal).
+Valid expense categories (choose exactly one; pick the description that fits best):
+{categories}
 
 Message: "{text}"
 
@@ -109,12 +109,25 @@ def _result(state: ClaimState, decision: str, reasons: list[str], cites: set[str
     return out
 
 
+_VENDOR_STOPWORDS = {"the", "hotel", "hotels", "restaurant", "pvt", "ltd", "limited", "inc", "co"}
+
+
+def _vendor_tokens(name: Optional[str]) -> set[str]:
+    return {w for w in re.findall(r"[a-z0-9]+", (name or "").lower()) if w not in _VENDOR_STOPWORDS}
+
+
+def same_vendor(a: Optional[str], b: Optional[str]) -> bool:
+    """Tolerant vendor match: 'the Taj' equals 'Taj Hotel'; 'Taj' does not equal 'ITC'."""
+    ta, tb = _vendor_tokens(a), _vendor_tokens(b)
+    return bool(ta) and bool(tb) and (ta <= tb or tb <= ta)
+
+
 def _duplicate_of(claim: dict[str, Any], past: list[dict[str, Any]]) -> Optional[dict[str, Any]]:
     if not claim.get("vendor") or not claim.get("claim_date"):
         return None
     for p in past:
         if (abs(float(p["amount"]) - claim["amount"]) < 0.01
-                and str(p["vendor"]).strip().lower() == claim["vendor"].strip().lower()
+                and same_vendor(str(p["vendor"]), claim["vendor"])
                 and str(p["claim_date"]) == claim["claim_date"]):
             return p
     return None
@@ -124,8 +137,10 @@ def _duplicate_of(claim: dict[str, Any], past: list[dict[str, Any]]) -> Optional
 def parse_claim(state: ClaimState, deps: AgentDeps) -> dict[str, Any]:
     if not state.get("employee_id"):
         return {"decision": "needs_info", "missing": ["your employee ID"]}
-    prompt = PARSE_PROMPT.format(categories=", ".join(deps.ontology.categories()),
-                                 text=state["raw_text"])
+    described = deps.ontology.category_descriptions()
+    category_lines = "\n".join(
+        f"- {c}: {described[c]}" if c in described else f"- {c}" for c in deps.ontology.categories())
+    prompt = PARSE_PROMPT.format(categories=category_lines, text=state["raw_text"])
     try:
         data = extract_json(deps.llm_call(prompt))
     except ValueError as exc:

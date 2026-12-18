@@ -76,3 +76,9 @@ def test_every_clause_in_ontology_exists_in_policy_files():
 def test_unknown_category_returns_none():
     assert ONTO.facts_for("spaceship") is None
     assert ONTO.evaluate_amount("spaceship", 1)["status"] == "unknown_category"
+
+
+def test_every_leaf_category_has_a_description():
+    descriptions = ONTO.category_descriptions()
+    assert set(descriptions) == set(ONTO.categories())
+    assert all(len(d) > 10 for d in descriptions.values())
